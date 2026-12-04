@@ -1,0 +1,114 @@
+.templateList {
+  border-top: 1px solid var(--kat-art-border);
+}
+
+.templateList div {
+  display: grid;
+  gap: 0.15rem 0.75rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--kat-art-border);
+}
+
+.templateList dt {
+  color: var(--kat-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.templateList dd {
+  line-height: 1.45;
+}
+
+@media (min-width: 36rem) {
+  .templateList div {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  }
+}
+
+.bullets {
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+  line-height: 1.65;
+}
+
+.topicList,
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.55rem;
+}
+
+.worlds {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 32rem) {
+  .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.topicList li,
+.worlds > li {
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--kat-art-border);
+  border-radius: var(--kat-radius-control);
+  background: var(--kat-surface);
+}
+
+.topicList li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.topicList img {
+  flex-shrink: 0;
+}
+
+.worlds h4,
+.examples figcaption {
+  color: var(--kat-strong);
+  font-family: var(--kat-font-display);
+  font-weight: 700;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.swatches li {
+  width: 1.6rem;
+  height: 1rem;
+  border: 1px solid var(--kat-border);
+  border-radius: var(--kat-radius-pill);
+}
+
+.examples {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.examples pre {
+  padding: 0.7rem;
+  border: 1px solid var(--kat-art-border);
+  border-radius: var(--kat-radius-control);
+  background: var(--kat-surface);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.note {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--kat-radius-control);
+  background: var(--kat-lavender);
+  color: var(--kat-strong);
+  font-weight: 700;
+}

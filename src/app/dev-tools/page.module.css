@@ -42,14 +42,25 @@
   line-height: 1.7;
 }
 
+.hero .motto {
+  margin-top: 0.65rem;
+  color: var(--kat-strong);
+  font-weight: 700;
+  font-style: italic;
+}
+
 .section {
   max-width: 90rem;
   margin-inline: auto;
-  padding: 0 1.25rem 3rem;
+  padding: 0 1.25rem 2.5rem;
 }
 
-.section h2 {
-  margin: 0 0 1.5rem;
+.sectionIntro {
+  margin-bottom: 0.95rem;
+}
+
+.sectionIntro h2 {
+  margin: 0 0 0.2rem;
   color: var(--kat-strong);
   font-family: var(--kat-font-display);
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -57,56 +68,61 @@
   line-height: 1.35;
 }
 
-.grid {
+.sectionIntro p {
+  color: var(--kat-text-muted);
+}
+
+.lairGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .environmentCard {
-  position: relative;
   min-width: 0;
-  padding: 1.25rem;
+  padding: clamp(0.9rem, 2.2vw, 1.25rem);
   border: 1px solid var(--kat-art-border);
   border-radius: var(--kat-radius-card);
-  background: linear-gradient(145deg, var(--kat-surface), var(--kat-soft));
-  box-shadow: var(--kat-shadow-card);
+  background: linear-gradient(145deg, var(--kat-surface), var(--lair-tint, var(--kat-soft)));
   overflow-wrap: anywhere;
 }
 
-.environmentCard:nth-child(2) {
-  background: linear-gradient(145deg, var(--kat-surface), var(--kat-lavender));
+.environmentCard:nth-child(2) { --lair-tint: var(--kat-lavender); }
+.environmentCard:nth-child(3) { --lair-tint: var(--kat-fresh); }
+.environmentCard:nth-child(4) { --lair-tint: var(--kat-cream); }
+
+.environmentHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(2.5rem, 10vw, 3.5rem);
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
-.environmentCard:nth-child(3) {
-  background: linear-gradient(145deg, var(--kat-surface), var(--kat-fresh));
-}
-
-.environmentCard h3 {
-  min-height: 4rem;
-  margin: 0 0 1rem;
-  padding-right: 5rem;
+.environmentHeading h3 {
   color: var(--kat-strong);
   font-family: var(--kat-font-display);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .environmentCard p {
-  margin: 0;
+  max-width: 65ch;
   color: var(--kat-text-muted);
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.65;
 }
 
 .environmentSticker {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 4rem;
+  width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+@media (max-width: 39.99rem) {
+  .hero .heroLayout { gap: 0.85rem; }
+  .hero .heroImage { max-width: 7rem; }
 }
 
 @media (min-width: 40rem) {
@@ -120,16 +136,8 @@
   }
 }
 
-@media (min-width: 52rem) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 80rem) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+@media (min-width: 42rem) {
+  .lairGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 90rem) {

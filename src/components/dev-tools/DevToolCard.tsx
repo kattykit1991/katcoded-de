@@ -1,53 +1,32 @@
+import Image from "next/image";
+import type { DevTool } from "./devTools";
 import styles from "./DevToolCard.module.css";
-import Image, { type StaticImageData } from "next/image";
 
 type DevToolCardProps = {
-  title: string;
-  description: string;
-  status: string;
-  href?: string;
-  files?: string[];
-  sticker?: StaticImageData;
+  tool: DevTool;
+  onSelect: (button: HTMLButtonElement) => void;
 };
 
-export default function DevToolCard({
-  title,
-  description,
-  status,
-  href,
-  files,
-  sticker,
-}: DevToolCardProps) {
+export default function DevToolCard({ tool, onSelect }: DevToolCardProps) {
   return (
     <article className={styles.card}>
-      {sticker && (
-        <Image
-          src={sticker}
-          alt=""
-          width={80}
-          height={80}
-          sizes="80px"
-          className={styles.sticker}
-        />
-      )}
-      <div className={styles.content}>
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <span className={styles.status}>{status}</span>
-        {files && files.length > 0 && (
-          <ul className={styles.files}>
-            {files.map((file) => (
-              <li key={file}>{file}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      {href && (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={styles.githubLink}>
-          Auf GitHub ansehen ↗
-        </a>
-      )}
+      <header className={styles.heading}>
+        <div>
+          <h3>{tool.title}</h3>
+          <span className={styles.status}>{tool.status}</span>
+        </div>
+        <Image src={tool.sticker} alt="" width={64} className={styles.sticker} sizes="64px" />
+      </header>
+      <p>{tool.cardText}</p>
+      <button
+        type="button"
+        onClick={(event) => onSelect(event.currentTarget)}
+        aria-haspopup="dialog"
+        aria-label={`Tool ansehen: ${tool.title}`}
+        className={styles.openButton}
+      >
+        Details ansehen <span aria-hidden="true">→</span>
+      </button>
     </article>
   );
 }
