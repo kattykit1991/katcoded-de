@@ -3,85 +3,78 @@
   color: var(--kat-text);
 }
 
-/* Gleiche Außenkanten wie beim Kartenraster; mobil zuerst untereinander. */
+/* Bild und Begrüßung teilen sich eine Mitte und bleiben auf schmalen Screens kompakt. */
 .layout {
   display: grid;
-  align-items: center;
-  gap: 2rem;
-  max-width: 90rem;
+  justify-items: center;
+  gap: 0.65rem;
+  max-width: 58rem;
   margin-inline: auto;
-  padding: 2.5rem 1.25rem 2rem;
+  padding: clamp(0.65rem, 2vw, 1.25rem) 1.25rem 1.25rem;
+  text-align: center;
+}
+
+.image {
+  width: min(100%, 13rem);
+  height: auto;
 }
 
 .text {
   min-width: 0;
-  max-width: 36rem;
+  max-width: 70ch;
 }
 
 .badge {
   display: inline-block;
   max-width: 100%;
-  margin-bottom: 1.25rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--kat-primary) 40%, transparent);
+  margin-bottom: 0.65rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--kat-art-border);
   border-radius: var(--kat-radius-pill);
-  background: color-mix(in srgb, var(--kat-surface) 60%, transparent);
+  background: color-mix(in srgb, var(--kat-surface) 70%, transparent);
   color: var(--kat-strong);
-  font-family: var(--kat-font-body);
   font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.5;
+  font-weight: 700;
 }
 
 .text h1 {
   margin: 0;
   color: var(--kat-strong);
   font-family: var(--kat-font-display);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 4vw, 3.125rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.text p {
-  margin: 1.5rem 0 0;
+.subtitle {
+  margin-top: 0.5rem;
+  color: var(--kat-strong);
+  font-family: var(--kat-font-display);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.description {
+  margin: 0.8rem 0 0;
   color: var(--kat-text-muted);
-  font-family: var(--kat-font-body);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
-.image {
-  justify-self: center;
-  width: 100%;
-  max-width: 36rem;
-  min-width: 0;
-  height: auto;
-  object-fit: contain;
+.motto {
+  margin: 0.9rem 0 0;
+  color: var(--kat-strong);
+  font-weight: 700;
+  font-style: italic;
 }
 
-@media (min-width: 40rem) {
-  .layout {
-    padding: 3rem 2rem 2rem;
-  }
-
-  .badge {
-    font-size: 1rem;
-  }
-
-  .text p {
-    font-size: 1.125rem;
-  }
+@media (min-width: 36rem) {
+  .image { width: min(100%, 16rem); }
 }
 
-@media (min-width: 64rem) {
-  .layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    padding-top: 2.5rem;
-  }
-
-  .image {
-    max-width: 40rem;
-  }
+@media (min-width: 48rem) {
+  .image { width: min(100%, 19rem); }
 }

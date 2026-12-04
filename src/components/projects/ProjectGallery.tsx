@@ -9,6 +9,7 @@ import styles from "./ProjectGallery.module.css";
 
 interface ProjectGalleryProps {
   projects: Project[];
+  initialRubric: "all" | ProjectRubric;
 }
 
 // Die Kategorien für meine Filterbuttons
@@ -19,9 +20,9 @@ const categories: { id: "all" | ProjectRubric; label: string }[] = [
   { id: "games", label: "Games" },
 ];
 
-export default function ProjectGallery({ projects }: ProjectGalleryProps) {
+export default function ProjectGallery({ projects, initialRubric }: ProjectGalleryProps) {
   // Welcher Filter ist gerade aktiv?
-  const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]["id"]>("all");
+  const [activeCategory, setActiveCategory] = useState(initialRubric);
 
   // Welches Projekt wurde angeklickt? null = keins
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);

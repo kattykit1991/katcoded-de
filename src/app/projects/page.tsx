@@ -4,7 +4,11 @@ import ProjectGallery from "@/components/projects/ProjectGallery";
 import { projects } from "@/data/projects";
 import styles from "./page.module.css";
 
-export default function ProjectsPage() {
+export default async function ProjectsPage({ searchParams }: PageProps<"/projects">) {
+  const { rubric } = await searchParams;
+  const initialRubric =
+    rubric === "software" || rubric === "product-design" || rubric === "games" ? rubric : "all";
+
   return (
     <>
       <section aria-labelledby="projects-title" className={styles.hero}>
@@ -25,6 +29,8 @@ export default function ProjectsPage() {
       </section>
 
       <ProjectGallery
+        key={initialRubric}
+        initialRubric={initialRubric}
         projects={projects.filter((project) => project.published)}
       />
     </>

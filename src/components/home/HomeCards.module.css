@@ -1,38 +1,43 @@
+.navigation {
+  max-width: 54rem;
+  margin-inline: auto;
+  padding: 0 1.25rem clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Dezente Trennung zwischen Willkommen und Einstiegskarten. */
+.navigation::before {
+  display: block;
+  width: min(100%, 15rem);
+  height: 1px;
+  margin: 0 auto 1.25rem;
+  background: linear-gradient(90deg, transparent, var(--kat-border), transparent);
+  content: "";
+}
+
 /* Raster und Kartenfarben in derselben Reihenfolge wie in HomeCards.tsx. */
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  max-width: 90rem;
-  margin-inline: auto;
-  padding: 2rem 1.25rem 4rem;
+  gap: 0.75rem;
 }
 
-.cards > :nth-child(1) {
-  --card-background: linear-gradient(180deg, var(--kat-pink), var(--kat-soft));
+.cards > :nth-child(1),
+.cards > :nth-child(6) {
+  --card-tint: var(--kat-soft);
 }
 
-.cards > :nth-child(2) {
-  --card-background: linear-gradient(180deg, var(--kat-fresh), color-mix(in srgb, var(--kat-fresh) 45%, var(--kat-surface)));
-}
-
-.cards > :nth-child(3) {
-  --card-background: linear-gradient(180deg, var(--kat-lavender), color-mix(in srgb, var(--kat-lavender) 50%, var(--kat-surface)));
-}
-
+.cards > :nth-child(2),
 .cards > :nth-child(4) {
-  --card-background: linear-gradient(180deg, color-mix(in srgb, var(--kat-fresh) 55%, var(--kat-cream)), var(--kat-cream));
+  --card-tint: var(--kat-fresh);
 }
 
-@media (min-width: 48rem) {
+.cards > :nth-child(3),
+.cards > :nth-child(5) {
+  --card-tint: var(--kat-lavender);
+}
+
+@media (min-width: 42rem) {
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-inline: 2rem;
-  }
-}
-
-@media (min-width: 80rem) {
-  .cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
