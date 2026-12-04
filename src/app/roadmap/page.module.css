@@ -49,6 +49,23 @@
   line-height: 1.7;
 }
 
+.hero .motto {
+  margin-top: 0.65rem;
+  color: var(--kat-strong);
+  font-weight: 700;
+  font-style: italic;
+}
+
+.hero .hint {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 39.99rem) {
+  .hero .heroLayout { gap: 0.85rem; }
+  .hero .heroImage { max-width: 7rem; }
+}
+
 @media (min-width: 40rem) {
   .page {
     padding-inline: 2rem;

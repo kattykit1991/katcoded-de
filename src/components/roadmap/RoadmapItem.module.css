@@ -1,42 +1,134 @@
+.cardActions {
+  position: relative;
+}
+
 .card {
-  display: block;
-  width: 100%;
   min-width: 0;
-  min-height: var(--kat-control-height);
-  padding: 0.75rem;
   border: 1px solid var(--kat-art-border);
   border-radius: var(--kat-radius-control);
   background: var(--kat-surface);
-  box-shadow: var(--kat-shadow-card);
-  color: var(--kat-strong);
-  font-family: var(--kat-font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: left;
+  color: var(--kat-text);
   overflow-wrap: anywhere;
+}
+
+.summary {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  min-height: var(--kat-control-height);
+  padding: 0.65rem 2.45rem 0.65rem 0.7rem;
+  border-radius: inherit;
+  list-style: none;
   cursor: pointer;
 }
 
-.title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::after {
+  position: absolute;
+  bottom: 0.95rem;
+  right: 1.05rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--kat-strong);
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.card[open] .summary::after {
+  transform: rotate(225deg);
+}
+
+.expandButton {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--kat-radius-control);
+  color: var(--kat-strong);
+  cursor: pointer;
+}
+
+.expandButton:hover {
+  background: var(--kat-soft);
 }
 
 .card:hover {
   border-color: var(--kat-border);
-  background: var(--kat-cream);
 }
 
-.card:focus-visible {
+.summary:focus-visible,
+.expandButton:focus-visible {
   outline: var(--kat-focus-width) solid var(--kat-focus);
   outline-offset: var(--kat-focus-offset);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .card {
-    transition: border-color var(--kat-duration), background-color var(--kat-duration);
-  }
+.project {
+  display: inline-block;
+  justify-self: start;
+  max-width: 100%;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--kat-art-border);
+  border-radius: var(--kat-radius-pill);
+  background: var(--roadmap-project-tint);
+  color: var(--kat-text);
+  font-size: 0.775rem;
+  font-weight: 800;
+}
+
+.title {
+  color: var(--kat-strong);
+  font-family: var(--kat-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.content {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--kat-text-muted);
+  font-size: 0.925rem;
+  line-height: 1.55;
+}
+
+.card .content {
+  padding: 0.65rem 0.7rem 0.8rem;
+  border-top: 1px solid var(--kat-art-border);
+}
+
+.dialogHeading {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.content > p {
+  max-width: 68ch;
+}
+
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+}
+
+.dates dt {
+  color: var(--kat-strong);
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  color: var(--kat-strong);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
