@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIllustration from "@/components/layout/ThemedIllustration";
 import { homeImages } from "@/lib/images";
 import styles from "./HomeHero.module.css";
 
@@ -6,12 +6,11 @@ export default function HomeHero() {
   return (
     <section id="home" aria-labelledby="welcome-title" className={styles.hero}>
       <div className={styles.layout}>
-        <Image
+        <ThemedIllustration
           src={homeImages.hero}
           alt="Pixelkat und ihre kleine Coding-Crew"
           className={styles.image}
           sizes="(min-width: 48rem) 304px, (min-width: 36rem) 256px, 208px"
-          preload
         />
 
         <div className={styles.text}>

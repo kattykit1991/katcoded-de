@@ -1,15 +1,15 @@
 import type { PublicRoadmapEntry, RoadmapProject, RoadmapRecord } from "@/types/roadmap";
 
 const projects = {
-  "katcoded-de": { name: "KATCODED.DE", color: "var(--kat-pink)" },
-  katuary: { name: "KATUARY", color: "var(--kat-lavender)" },
-  clutterscutter: { name: "ClutterScutter", color: "var(--kat-fresh)" },
+  "katcoded-de": { name: "KATCODED.DE", color: "var(--kat-roadmap-pink)" },
+  katuary: { name: "KATUARY", color: "var(--kat-roadmap-lavender)" },
+  clutterscutter: { name: "ClutterScutter", color: "var(--kat-roadmap-mint)" },
   "pulse-of-athera": { name: "Pulse of Athera", color: "#DCEBFA" },
   "rpg-blerps": { name: "RPG Blerps", color: "#F9E1CD" },
   "kat-create": { name: "kat-create", color: "#F7ECC3" },
   "kat-dev-tools": { name: "KAT · DEV TOOLS", color: "#ECDCF1" },
   "kat-style-system": { name: "KAT · STYLE SYSTEM", color: "#C1E8EA" },
-  katcoded: { name: "KATCODED", color: "var(--kat-disabled-bg)" },
+  katcoded: { name: "KATCODED", color: "var(--kat-roadmap-neutral)" },
 } satisfies Record<string, RoadmapProject>;
 
 // Archivierung und Status bleiben unabhängig. Eine archivierte Karte behält ihre Beschreibung und ihren Status.

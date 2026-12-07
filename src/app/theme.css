@@ -1,0 +1,51 @@
+/* Die Website ergänzt die Original-Tokens um Rollen für gemeinsame Flächen. */
+:root {
+  background-color: var(--kat-bg);
+  color-scheme: var(--kat-color-scheme);
+  --kat-site-header: linear-gradient(120deg in srgb, var(--kat-cream), var(--kat-soft), var(--kat-lavender));
+  --kat-site-footer: linear-gradient(120deg, var(--kat-cream), var(--kat-soft), var(--kat-lavender));
+  --kat-site-hero: linear-gradient(120deg, var(--kat-soft), var(--kat-cream), var(--kat-lavender));
+  --kat-site-dialog: linear-gradient(145deg, var(--kat-surface), var(--kat-soft));
+  --kat-site-backdrop: color-mix(in srgb, var(--kat-text) 55%, transparent);
+  --kat-site-text-muted: var(--kat-text-muted);
+  --kat-legend-own-work: var(--kat-fresh);
+  --kat-legend-ai-work: var(--kat-lavender);
+  --kat-roadmap-label-text: var(--kat-text);
+  --kat-roadmap-pink: var(--kat-pink);
+  --kat-roadmap-lavender: var(--kat-lavender);
+  --kat-roadmap-mint: var(--kat-fresh);
+  --kat-roadmap-neutral: var(--kat-disabled-bg);
+}
+
+:root[data-kat-theme="dark"] {
+  /* Die zusätzlichen Abstufungen bleiben in der Violett- und Goldwelt des Originals. */
+  --kat-pink: color-mix(in srgb, var(--kat-surface) 72%, var(--kat-primary));
+  --kat-cream: var(--kat-surface);
+  --kat-lavender: color-mix(in srgb, var(--kat-surface) 45%, var(--kat-soft));
+  --kat-site-header: radial-gradient(ellipse at 75% 0%, var(--kat-lavender), transparent 85%), var(--kat-bg);
+  --kat-site-footer: var(--kat-card-gradient);
+  --kat-site-hero: var(--kat-folder-gradient);
+  --kat-site-dialog: var(--kat-folder-gradient);
+  --kat-site-peer-card: var(--kat-folder-gradient);
+  --kat-site-backdrop: color-mix(in srgb, var(--kat-bg) 80%, transparent);
+  --kat-site-text-muted: color-mix(in srgb, var(--kat-text-muted) 60%, var(--kat-text));
+  --kat-legend-own-work: var(--kat-primary);
+  --kat-legend-ai-work: var(--kat-soft);
+  /* Die Projektfarben bleiben einzeln erkennbar, mit einer gemeinsamen dunklen Basis. */
+  --kat-roadmap-label-text: var(--kat-text);
+  --kat-roadmap-pink: #f8d7e6;
+  --kat-roadmap-lavender: #e7ddf5;
+  --kat-roadmap-mint: #cbece5;
+  --kat-roadmap-neutral: var(--kat-text-muted);
+}
+
+:root[data-kat-theme="cozy"] .kat-dark-art,
+:root[data-kat-theme="dark"] .kat-cozy-art {
+  display: none;
+}
+
+:root[data-kat-theme="dark"] #home {
+  background-image:
+    linear-gradient(to bottom, transparent 65%, var(--kat-bg)),
+    radial-gradient(ellipse at 50% 25%, var(--kat-lavender), transparent 75%);
+}

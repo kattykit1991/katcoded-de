@@ -77,7 +77,7 @@
   border: 1px solid var(--kat-art-border);
   border-radius: var(--kat-radius-pill);
   background: var(--roadmap-project-tint);
-  color: var(--kat-text);
+  color: var(--kat-roadmap-label-text);
   font-size: 0.775rem;
   font-weight: 800;
 }
@@ -93,7 +93,7 @@
 .content {
   display: grid;
   gap: 0.55rem;
-  color: var(--kat-text-muted);
+  color: var(--kat-site-text-muted);
   font-size: 0.925rem;
   line-height: 1.55;
 }
@@ -131,4 +131,9 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+:global([data-kat-theme="dark"]) .project {
+  border-color: color-mix(in srgb, var(--kat-surface) 45%, var(--roadmap-project-tint));
+  background: color-mix(in srgb, var(--kat-surface) 68%, var(--roadmap-project-tint));
 }

@@ -33,7 +33,7 @@
 }
 
 .card p {
-  color: var(--kat-text-muted);
+  color: var(--kat-site-text-muted);
   font-size: 0.975rem;
   line-height: 1.55;
 }
@@ -78,4 +78,8 @@
 .openButton:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+:global([data-kat-theme="dark"]) .card {
+  background: var(--kat-site-peer-card);
 }

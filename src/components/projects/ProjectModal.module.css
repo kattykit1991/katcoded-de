@@ -8,7 +8,7 @@
   overscroll-behavior: contain;
   border: 1px solid var(--kat-border);
   border-radius: var(--kat-radius-card);
-  background: linear-gradient(145deg, var(--kat-surface), var(--kat-soft));
+  background: var(--kat-site-dialog);
   box-shadow: var(--kat-shadow-card);
   color: var(--kat-text);
   font-family: var(--kat-font-body);
@@ -16,7 +16,7 @@
 }
 
 .dialog::backdrop {
-  background: color-mix(in srgb, var(--kat-text) 55%, transparent);
+  background: var(--kat-site-backdrop);
   backdrop-filter: blur(4px);
 }
 

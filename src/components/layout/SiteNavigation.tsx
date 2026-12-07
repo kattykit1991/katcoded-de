@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ThemedIcon from "@/components/layout/ThemedIcon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { uiIcons } from "@/lib/icons";
@@ -38,13 +38,11 @@ export default function SiteNavigation() {
                     : "hover:bg-(--kat-fresh)/40 focus-visible:bg-(--kat-fresh)/40"
                 }`}
               >
-                <Image
+                <ThemedIcon
                   src={icon}
-                  alt=""
                   width={18}
                   height={18}
                   className="size-4.5 shrink-0"
-                  unoptimized
                 />
                 {label}
               </Link>

@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import ThemedIcon from "@/components/layout/ThemedIcon";
+import type { StaticImageData } from "next/image";
 import { useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { uiIcons } from "@/lib/icons";
 import styles from "./page.module.css";
@@ -55,15 +56,15 @@ export default function ChapterNavigation({
           {chapters.map(({ id, label, icon }) => (
             <li key={id}>
               <a className={styles.chapterLink} href={`#${id}`} onClick={selectChapter} aria-current={hash !== null && active === id ? "location" : undefined}>
-                <Image src={icon} alt="" width={24} height={24} unoptimized />
+                <ThemedIcon src={icon} width={24} height={24} className={styles.chapterIcon} />
                 <span>{label}</span>
-                <Image src={uiIcons.chevronRight} alt="" width={16} height={16} unoptimized />
+                <ThemedIcon src={uiIcons.chevronRight} width={16} height={16} className={styles.chapterChevron} />
               </a>
             </li>
           ))}
         </ul>
         <a className={styles.allLink} href={`#${allChapters}`} onClick={selectChapter} aria-current={active === allChapters ? "location" : undefined}>
-          <Image src={uiIcons.file} alt="" width={18} height={18} unoptimized />
+          <ThemedIcon src={uiIcons.file} width={18} height={18} />
           Alle Kapitel lesen
         </a>
       </nav>

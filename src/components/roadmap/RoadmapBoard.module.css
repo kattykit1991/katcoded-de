@@ -78,7 +78,7 @@
 
 .columnHeader p,
 .archive > p {
-  color: var(--kat-text-muted);
+  color: var(--kat-site-text-muted);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -125,7 +125,7 @@
   padding: 0.65rem;
   border: 1px dashed var(--kat-art-border);
   border-radius: var(--kat-radius-control);
-  color: var(--kat-text-muted);
+  color: var(--kat-site-text-muted);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -137,4 +137,8 @@
 
 @media (min-width: 68rem) {
   .board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+:global([data-kat-theme="dark"]) .column {
+  background: var(--kat-site-peer-card);
 }

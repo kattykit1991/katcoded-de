@@ -21,7 +21,7 @@
   padding: 1.5rem;
   border: 1px solid var(--kat-art-border);
   border-radius: var(--kat-radius-card);
-  background: linear-gradient(120deg, var(--kat-soft), var(--kat-cream), var(--kat-lavender));
+  background: var(--kat-site-hero);
   box-shadow: var(--kat-shadow-card);
 }
 
@@ -37,7 +37,7 @@
 .hero p {
   max-width: 44rem;
   margin: 1rem 0 0;
-  color: var(--kat-text-muted);
+  color: var(--kat-site-text-muted);
   font-size: 1.125rem;
   line-height: 1.7;
 }
@@ -69,7 +69,7 @@
 }
 
 .sectionIntro p {
-  color: var(--kat-text-muted);
+  color: var(--kat-site-text-muted);
 }
 
 .lairGrid {
@@ -109,7 +109,7 @@
 
 .environmentCard p {
   max-width: 65ch;
-  color: var(--kat-text-muted);
+  color: var(--kat-site-text-muted);
   font-size: 1rem;
   line-height: 1.65;
 }
@@ -144,4 +144,8 @@
   .hero {
     margin-inline: auto;
   }
+}
+
+:global([data-kat-theme="dark"]) .environmentCard {
+  background: var(--kat-site-peer-card);
 }

@@ -1,0 +1,110 @@
+.picker {
+  position: absolute;
+  inset-block-start: 0.8rem;
+  inset-inline-end: 1.25rem;
+  color: var(--kat-strong);
+}
+
+.trigger {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--kat-art-border);
+  border-radius: var(--kat-radius-pill);
+  background: var(--kat-surface);
+  cursor: pointer;
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  background: var(--kat-lavender);
+}
+
+.panel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.45rem);
+  inset-inline-end: 0;
+  z-index: 1;
+  inline-size: min(18rem, calc(100vw - 2.5rem));
+  padding: 0.7rem;
+  border: 1px solid var(--kat-border);
+  border-radius: var(--kat-radius-card);
+  background: var(--kat-site-dialog);
+  box-shadow: var(--kat-shadow-card);
+}
+
+.title {
+  margin: 0.15rem 0.4rem 0.45rem;
+  font-family: var(--kat-font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.choices,
+.copy {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.choices {
+  gap: 0.35rem;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem;
+  border: 1px solid var(--kat-art-border);
+  border-radius: var(--kat-radius-control);
+  background: var(--kat-surface);
+  color: var(--kat-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.choice:hover,
+.choice[aria-pressed="true"] {
+  border-color: var(--kat-strong);
+}
+
+.copy {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.name {
+  font-family: var(--kat-font-round);
+  font-weight: 700;
+  color: var(--kat-strong);
+}
+
+.check {
+  color: var(--kat-strong);
+  font-weight: 800;
+}
+
+.swatches {
+  inline-size: 2rem;
+  block-size: 1.25rem;
+  border: 1px solid var(--kat-border);
+  border-radius: var(--kat-radius-pill);
+  background: linear-gradient(105deg, #fff8f3 33%, #f3a9c2 33% 66%, #cbece5 66%);
+}
+
+.swatches[data-preview="dark"] {
+  background: linear-gradient(105deg, #21152b 33%, #5c3d70 33% 66%, #d8c6a3 66%);
+}
+
+@media (min-width: 40rem) {
+  .picker { inset-inline-end: 2rem; }
+}
+
+@media (min-width: 64rem) {
+  .picker {
+    position: relative;
+    inset: auto;
+  }
+}

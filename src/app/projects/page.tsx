@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIllustration from "@/components/layout/ThemedIllustration";
 import { homeImages } from "@/lib/images";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import { projects } from "@/data/projects";
@@ -24,7 +24,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
             </p>
           </div>
 
-          <Image src={homeImages.projects} alt="" width={180} className={styles.image} sizes="180px" />
+          <ThemedIllustration src={homeImages.projects} alt="" width={180} className={styles.image} sizes="180px" />
         </div>
       </section>
 

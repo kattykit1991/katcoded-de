@@ -1,3 +1,4 @@
+import ThemedIcon from "@/components/layout/ThemedIcon";
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { uiIcons } from "@/lib/icons";
@@ -30,7 +31,7 @@ export default function AboutSection({
       <div className={styles.text}>
         <h2>
           {headingIcons[title] && (
-            <Image src={headingIcons[title]} alt="" width={24} height={24} className={styles.icon} unoptimized />
+            <ThemedIcon src={headingIcons[title]} width={24} height={24} className={styles.icon} />
           )}
           {title}
         </h2>

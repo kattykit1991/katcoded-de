@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIcon from "@/components/layout/ThemedIcon";
 import { uiIcons } from "@/lib/icons";
 import HomeCard from "./HomeCard";
 import styles from "./HomeCards.module.css";
@@ -29,7 +29,7 @@ export default function HomeCards() {
             title="Meine Projekte"
             description="Software, Apps & kreative Experimente"
             href="/projects"
-            icon={<Image src={uiIcons.code} alt="" width={24} height={24} unoptimized />}
+            icon={<ThemedIcon src={uiIcons.code} width={24} height={24} />}
           />
         </li>
         <li>
@@ -69,7 +69,7 @@ export default function HomeCards() {
             title="GitHub"
             description="Ein Blick in meine Code-Werkstatt"
             href="https://github.com/kattykit1991"
-            icon={<Image src={uiIcons.github} alt="" width={24} height={24} unoptimized />}
+            icon={<ThemedIcon src={uiIcons.github} width={24} height={24} />}
             external
           />
         </li>

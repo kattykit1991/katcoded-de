@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIcon from "@/components/layout/ThemedIcon";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { uiIcons } from "@/lib/icons";
@@ -20,13 +20,11 @@ export default function HomeCard({ title, description, href, icon, external = fa
         <span className={styles.title}>{title}</span>
         <span className={styles.description}>{description}</span>
       </span>
-      <Image
+      <ThemedIcon
         src={external ? uiIcons.externalLink : uiIcons.arrowRight}
-        alt=""
         width={18}
         height={18}
         className={styles.arrow}
-        unoptimized
       />
     </Link>
   );

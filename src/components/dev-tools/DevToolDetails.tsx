@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIcon from "@/components/layout/ThemedIcon";
 import { uiIcons } from "@/lib/icons";
 import { DevelopmentLabel } from "../projects/ProjectDevelopment";
 import dialogStyles from "../projects/ProjectModal.module.css";
@@ -124,7 +124,7 @@ export default function DevToolDetails({ id }: { id: DevToolId }) {
             <h3>Themenbereiche</h3>
             <ul className={styles.topicList}>
               {grimoireTopics.map(({ title, icon }) => (
-                <li key={title}><Image src={icon} width={20} height={20} alt="" unoptimized />{title}</li>
+                <li key={title}><ThemedIcon src={icon} width={20} height={20} />{title}</li>
               ))}
             </ul>
           </section>

@@ -1,7 +1,7 @@
 .footer {
   min-width: 0;
   border-top: 1px solid var(--kat-art-border);
-  background: linear-gradient(120deg, var(--kat-cream), var(--kat-soft), var(--kat-lavender));
+  background: var(--kat-site-footer);
   color: var(--kat-text);
   font-family: var(--kat-font-round);
 }

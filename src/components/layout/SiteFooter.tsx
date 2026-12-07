@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIcon from "@/components/layout/ThemedIcon";
 import Link from "next/link";
 import { uiIcons } from "@/lib/icons";
 import styles from "./SiteFooter.module.css";
@@ -14,7 +14,7 @@ export default function SiteFooter() {
           </div>
           <nav aria-label="Footer-Navigation">
             <a href="https://github.com/kattykit1991" className={styles.github}>
-              <Image src={uiIcons.github} alt="" width={20} height={20} unoptimized />
+              <ThemedIcon src={uiIcons.github} width={20} height={20} />
               GitHub-Profil
             </a>
           </nav>

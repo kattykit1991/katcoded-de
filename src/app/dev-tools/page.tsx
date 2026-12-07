@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIllustration from "@/components/layout/ThemedIllustration";
 import DevToolsGallery from "@/components/dev-tools/DevToolsGallery";
 import { accessoryImages, homeImages } from "@/lib/images";
 import styles from "./page.module.css";
@@ -40,7 +40,7 @@ export default function DevToolsPage() {
             </p>
             <p className={styles.motto}>Chaos mit tragenden Wänden.</p>
           </div>
-          <Image
+          <ThemedIllustration
             src={homeImages.devtools}
             alt=""
             width={180}
@@ -68,7 +68,7 @@ export default function DevToolsPage() {
             <article key={title} className={styles.environmentCard}>
               <header className={styles.environmentHeading}>
                 <h3>{title}</h3>
-                <Image src={sticker} alt="" width={56} sizes="56px" className={styles.environmentSticker} />
+                <ThemedIllustration src={sticker} alt="" width={56} sizes="56px" className={styles.environmentSticker} />
               </header>
               <p>{description}</p>
             </article>

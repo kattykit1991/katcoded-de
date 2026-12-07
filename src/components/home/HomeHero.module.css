@@ -59,7 +59,7 @@
 
 .description {
   margin: 0.8rem 0 0;
-  color: var(--kat-text-muted);
+  color: var(--kat-site-text-muted);
   font-size: 1rem;
   line-height: 1.65;
 }

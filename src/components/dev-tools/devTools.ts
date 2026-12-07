@@ -1,5 +1,4 @@
-import type { StaticImageData } from "next/image";
-import { accessoryImages, homeImages } from "@/lib/images";
+import { accessoryImages, homeImages, type Illustration } from "@/lib/images";
 
 export type DevToolId = "toolkit" | "kat-create" | "grimoire" | "style-system" | "lair-theme" | "katcomments";
 
@@ -8,7 +7,7 @@ export interface DevTool {
   title: string;
   status: string;
   cardText: string;
-  sticker: StaticImageData;
+  sticker: Illustration;
 }
 
 export const devTools: DevTool[] = [

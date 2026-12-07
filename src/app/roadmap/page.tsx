@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIllustration from "@/components/layout/ThemedIllustration";
 import RoadmapBoard from "@/components/roadmap/RoadmapBoard";
 import { getPublicRoadmap } from "@/data/roadmap";
 import { homeImages } from "@/lib/images";
@@ -19,7 +19,7 @@ export default function RoadmapPage() {
             <p className={styles.motto} lang="en">A little direction, a little magic &amp; a lot of Blerpsis.</p>
             <p className={styles.hint}>Ein lebendiger Kompass, kein starrer Zeitplan.</p>
           </div>
-          <Image
+          <ThemedIllustration
             src={homeImages.roadmap}
             alt=""
             width={180}

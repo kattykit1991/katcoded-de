@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedIllustration from "@/components/layout/ThemedIllustration";
 import type { DevTool } from "./devTools";
 import styles from "./DevToolCard.module.css";
 
@@ -15,7 +15,7 @@ export default function DevToolCard({ tool, onSelect }: DevToolCardProps) {
           <h3>{tool.title}</h3>
           <span className={styles.status}>{tool.status}</span>
         </div>
-        <Image src={tool.sticker} alt="" width={64} className={styles.sticker} sizes="64px" />
+        <ThemedIllustration src={tool.sticker} alt="" width={64} className={styles.sticker} sizes="64px" />
       </header>
       <p>{tool.cardText}</p>
       <button

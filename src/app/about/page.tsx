@@ -1,8 +1,9 @@
-import Image, { type StaticImageData } from "next/image";
+import ThemedIcon from "@/components/layout/ThemedIcon";
+import ThemedIllustration from "@/components/layout/ThemedIllustration";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { uiIcons } from "@/lib/icons";
-import { aboutImages, accessoryImages, homeImages } from "@/lib/images";
+import { aboutImages, accessoryImages, homeImages, type Illustration } from "@/lib/images";
 import ChapterNavigation from "./ChapterNavigation";
 import * as copy from "./content";
 import styles from "./page.module.css";
@@ -31,14 +32,14 @@ function IllustratedPanel({
   imageFirst,
   children,
 }: {
-  image: StaticImageData;
+  image: Illustration;
   imageFirst?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className={styles.illustratedPanel} data-image-first={imageFirst}>
       <div className={styles.panelText}>{children}</div>
-      <Image src={image} alt="" width={240} sizes="(min-width: 64rem) 240px, (min-width: 40rem) 180px, 112px" />
+      <ThemedIllustration src={image} alt="" width={240} sizes="(min-width: 64rem) 240px, (min-width: 40rem) 180px, 112px" />
     </div>
   );
 }
@@ -86,7 +87,7 @@ function Details({ items }: { items: readonly { title: string; text: string }[] 
 function Motto({ lines }: { lines: readonly string[] }) {
   return (
     <div className={styles.motto}>
-      <Image src={uiIcons.accent} alt="" width={32} height={32} unoptimized />
+      <ThemedIcon src={uiIcons.accent} width={32} height={32} />
       <Paragraphs lines={lines} />
     </div>
   );
@@ -103,7 +104,7 @@ function Chapter({
     <section className={styles.chapter} data-chapter={chapter.id} aria-labelledby={chapter.id}>
       {children}
       <a className={styles.backLink} href="#kapitel">
-        <Image src={uiIcons.chevronLeft} alt="" width={16} height={16} unoptimized />
+        <ThemedIcon src={uiIcons.chevronLeft} width={16} height={16} />
         Zur Kapitelwahl
       </a>
     </section>
@@ -121,7 +122,7 @@ export default function AboutPage() {
           <h1>✨ Der Gremlin hinter KATCODED</h1>
           <p className={styles.lead} lang="en">One Gremlin. Many hats. Infinite Blerpsis.</p>
         </div>
-        <Image src={homeImages.aboutme} alt="" width={180} className={styles.heroImage} sizes="(min-width: 40rem) 180px, 100px" priority />
+        <ThemedIllustration src={homeImages.aboutme} alt="" width={180} className={styles.heroImage} sizes="(min-width: 40rem) 180px, 100px" priority />
       </header>
 
       <ChapterNavigation chapters={chapters}>
@@ -137,7 +138,7 @@ export default function AboutPage() {
               <h3>Meine Lernreise</h3>
               <p className={styles.tagline}>{copy.learning[0]}</p>
               <p>{copy.learning[1]}</p>
-              <Image src={homeImages.roadmap} alt="" width={145} sizes="145px" />
+              <ThemedIllustration src={homeImages.roadmap} alt="" width={145} sizes="145px" />
             </div>
             <div>
               <Cards items={copy.learningCards} variant="small" />
@@ -161,7 +162,7 @@ export default function AboutPage() {
             <div className={styles.toolGrid}>
               {toolbox.map(({ title, icon, tools }) => (
                 <div key={title}>
-                  <Image src={icon} alt="" width={24} height={24} unoptimized />
+                  <ThemedIcon src={icon} width={24} height={24} />
                   <h4>{title}</h4>
                   <ul className={styles.tags}>
                     {tools.map((tool) => <li key={tool}>{tool}</li>)}
@@ -242,7 +243,7 @@ export default function AboutPage() {
             <section className={styles.inspirations}>
               <h3>Spiele, die mich inspirieren</h3>
               <Details items={copy.inspirations} />
-              <Image src={homeImages.roadmap} alt="" width={150} sizes="150px" />
+              <ThemedIllustration src={homeImages.roadmap} alt="" width={150} sizes="150px" />
             </section>
           </div>
 
@@ -281,7 +282,7 @@ export default function AboutPage() {
             <section className={styles.factSheet}>
               <div className={styles.factHeader}>
                 <h3>Gremlin Facts</h3>
-                <Image src={accessoryImages.catCharm} alt="" width={72} sizes="72px" />
+                <ThemedIllustration src={accessoryImages.catCharm} alt="" width={72} sizes="72px" />
               </div>
               <Details items={copy.facts} />
             </section>
@@ -303,7 +304,7 @@ export default function AboutPage() {
             {copy.crew.map(({ name, role, image, alt, text, quote }) => (
               <li key={name} className={styles.crewCard}>
                 <div className={styles.crewPortrait}>
-                  <Image src={aboutImages[image]} alt={alt} width={200} sizes="(min-width: 64rem) 200px, 152px" />
+                  <ThemedIllustration src={aboutImages[image]} alt={alt} width={200} sizes="(min-width: 64rem) 200px, 152px" />
                 </div>
                 <div className={styles.crewText}>
                   <h3>{name}</h3>
@@ -323,7 +324,7 @@ export default function AboutPage() {
       </ChapterNavigation>
 
       <aside className={styles.illustrationNote} aria-labelledby="illustration-note-title">
-        <Image src={uiIcons.info} alt="" width={24} height={24} unoptimized />
+        <ThemedIcon src={uiIcons.info} width={24} height={24} />
         <div>
           <h2 id="illustration-note-title">Ein Hinweis zu meinen Illustrationen</h2>
           <p>Die Illustrationen und Pixelart-Elemente auf dieser Website wurden bisher mithilfe generativer KI erstellt.</p>
