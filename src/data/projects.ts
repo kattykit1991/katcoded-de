@@ -8,10 +8,12 @@ export const projects: Project[] = [
     kinds: ["Web App"],
     learningProject: false,
     status: "Live",
+    version: "0.2.0",
     development: "ai-assisted",
     shortDescription: "Mein persönliches Fenster zur Welt. Ein Zuhause für meine Projekte, meine Developer-Identität und meine kreative Lernreise.",
     description: [
       "KATCODED.DE verbindet mein persönliches Portfolio mit meiner eigenen Developer-Welt. Hier bekommen meine Softwareprojekte, kreativen Ideen und Entwicklungsexperimente einen gemeinsamen Platz. Die Website wächst gemeinsam mit mir und meiner Erfahrung als Softwareentwicklerin.",
+      "Mit Choose your vibe lässt sich die gesamte Website in CUTE_COZY oder DARK_MAGICAL entdecken.",
     ],
     contribution: [
       "Eigene Programmierung, Konzeption, Branding und visuelle Gestaltung mit KI-Unterstützung, insbesondere beim Styling.",
