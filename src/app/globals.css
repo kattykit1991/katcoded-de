@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
-.kat-ui :focus-visible {
-  outline: var(--kat-focus-width) solid var(--kat-focus);
-  outline-offset: var(--kat-focus-offset);
+/* Ein gemeinsamer Ring für bedienbare Elemente. Sprungziele behalten ihren programmatischen Fokus. */
+.kat-ui :where(a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--kat-focus);
+  outline-offset: 2px;
 }
 
 #home {

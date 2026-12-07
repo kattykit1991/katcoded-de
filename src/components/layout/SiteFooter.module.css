@@ -74,12 +74,6 @@
   background: var(--kat-soft);
 }
 
-.brand:focus-visible,
-.github:focus-visible {
-  outline: var(--kat-focus-width) solid var(--kat-focus);
-  outline-offset: var(--kat-focus-offset);
-}
-
 .bottom {
   margin-top: 1.5rem;
   padding-top: 1rem;

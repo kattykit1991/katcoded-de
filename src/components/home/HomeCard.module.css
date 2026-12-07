@@ -43,11 +43,6 @@
   line-height: 1.4;
 }
 
-.card:focus-visible {
-  outline: var(--kat-focus-width) solid var(--kat-focus);
-  outline-offset: var(--kat-focus-offset);
-}
-
 .card:hover,
 .card:focus-visible {
   border-color: var(--kat-border);

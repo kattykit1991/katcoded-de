@@ -38,11 +38,6 @@
   text-underline-offset: 0.25em;
 }
 
-.filter:focus-visible {
-  outline: var(--kat-focus-width) solid var(--kat-focus);
-  outline-offset: var(--kat-focus-offset);
-}
-
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -63,12 +63,6 @@
   border-color: var(--kat-border);
 }
 
-.summary:focus-visible,
-.expandButton:focus-visible {
-  outline: var(--kat-focus-width) solid var(--kat-focus);
-  outline-offset: var(--kat-focus-offset);
-}
-
 .project {
   display: inline-block;
   justify-self: start;

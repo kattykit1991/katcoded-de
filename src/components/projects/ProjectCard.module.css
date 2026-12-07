@@ -35,13 +35,7 @@
   cursor: pointer;
 }
 
-.openButton:focus-visible {
-  outline: var(--kat-focus-width) solid var(--kat-focus);
-  outline-offset: var(--kat-focus-offset);
-}
-
-.card:hover,
-.card:focus-within {
+.card:hover:not(:has(.openButton:focus-visible)) {
   box-shadow: var(--kat-shadow-card), 0 0 0 1px var(--kat-border);
 }
 
